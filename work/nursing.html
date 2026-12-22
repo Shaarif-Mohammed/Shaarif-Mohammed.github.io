@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does simulation training work for nursing students? · Mohammed Shaarif</title>
+<meta name="claude:search" content="Personal portfolio website of a data analyst, with a dark emerald and chrome look. Visitors read case studies about analytics work and projects, browse dashboard screenshots, and download a resume. Also called a portfolio site or personal website.">
+<meta name="description" content="A before-and-after study of 100 nursing students: matched data from 3 sources, paired tests, regression, and mixed results reported as they were.">
+<meta property="og:title" content="Does simulation training work for nursing students? · Mohammed Shaarif">
+<meta property="og:description" content="A before-and-after study of 100 nursing students: matched data from 3 sources, paired tests, regression, and mixed results reported as they were.">
+<meta property="og:image" content="https://shaarif-mohammed.github.io/assets/img/og.jpg">
+<meta property="og:url" content="https://shaarif-mohammed.github.io/work/nursing.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="artifact-thumbnail" href="../assets/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div class="page">
+<header class="top"><div class="wrap nav">
+<a class="me" href="../index.html"><img src="../assets/img/photo-round.jpg" alt="" width="38" height="38"><span class="metal">Mohammed Shaarif</span></a>
+<nav class="tabs" aria-label="Main"><a href="../index.html">Home</a><a href="../work.html" class="on chip" aria-current="page">Work</a><a href="../projects.html">Projects</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a class="btn btn2 rim" href="../assets/docs/Mohammed-Shaarif-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+<div class="cs-head"><a class="back" href="../work.html">← Work</a>
+<span class="label">Work · University research · 2024</span>
+<h1 class="metal">Does simulation training work for nursing students?</h1>
+<p class="goal">Find out whether simulation-based training improved nursing students&#x27; confidence and clinical skills, and explain the results to the research team.</p></div>
+<div class="facts-row"><div><b>Role</b><span>Statistical Consultant at DePaul&#x27;s Statistical Consulting Center, working with a PhD research group from the School of Nursing</span></div><div><b>Context</b><span>100 nursing students measured before and after simulation training</span></div><div><b>Tools</b><span>R, RStudio, Python, SPSS, Excel</span></div><div><b>Links</b><span>None. Research data, so none of it is shared.</span></div></div>
+<div class="hero-media rim g" data-hero><video src="../assets/media/hero-nursing.mp4" poster="../assets/media/hero-nursing.jpg" muted playsinline autoplay preload="auto" aria-label="Animation: scattered data settling into a clear chart"></video><button class="btn btn2 replay rim" type="button">Replay</button></div>
+<div class="cs-body"><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#the-problem">The problem</a><a href="#the-data">The data</a><a href="#challenges-decisions-and-trade-offs">Challenges, decisions and trade-offs</a><a href="#what-i-did">What I did</a><a href="#what-i-d-do-differently">What I&#x27;d do differently</a><a href="#results">Results</a></nav>
+<article><section id="the-problem"><h2>The problem</h2><p>A PhD group at DePaul&#x27;s School of Nursing wanted to know if their simulation-based clinical training was worth the time. They had trained 100 students in five batches and measured each student before and after the training. They needed someone to turn that data into clear answers to five questions:</p><ul><li>Did confidence improve?</li><li>Did students feel ready to work under pressure?</li><li>Did written scores go up?</li><li>Did practical performance go up?</li><li>Did students find the training helpful?</li></ul></section><section id="the-data"><h2>The data</h2><p>The data came in three separate sources: a perception survey, a written assessment and a practical clinical evaluation. Each student had an ID, but the files had to be checked against each other before any before and after pairs could be built. Eight students were missing information the analysis needed, which left 92 complete records. The survey answers were descriptive phrases rather than agree/disagree options, on scales of five, six or seven points, and the written and practical tests used different scoring systems.</p></section><section id="challenges-decisions-and-trade-offs"><h2>Challenges, decisions and trade-offs</h2><p>The first decision was to treat the data as paired. The same student answered before and after, so comparing two separate groups would have thrown away the most useful part of the design. That meant matching every student across all three sources and dropping the eight who couldn&#x27;t be matched completely. A smaller sample with clean pairs was worth more than a larger one with gaps.</p><p>Another challenge was scoring. The survey used descriptive answers instead of numbers, and the survey, written assessment and practical evaluation were each scored on a different scale. I converted the survey answers into ordered categories, keeping their original order. Those categories still weren&#x27;t true measurements, because the gap between &quot;somewhat confident&quot; and &quot;confident&quot; isn&#x27;t necessarily the same as the next step up. So I used the Wilcoxon signed-rank test for the survey questions and paired t-tests for the assessment scores. I then converted the written and practical scores to z-scores, which put them on the same scale before they went into the regression models.</p><p>The hardest part was the results. Confidence and practical performance improved and students found the training helpful. But written scores stayed about the same, and the evidence on performing under pressure was inconclusive. There was also no comparison group, because the five batches only existed to schedule the training. I reported all of this as it was. The study shows what changed after training, not that the training caused it.</p></section><section id="what-i-did"><h2>What I did</h2><p>I was the research group&#x27;s statistician for this study, from raw files to final report. I started by cleaning and validating the three datasets in R and Python: checking for duplicates and inconsistent entries, matching student IDs across sources and building the paired dataset, then coding the survey responses so their original order was kept.</p><p>For the analysis I ran about 25 statistical comparisons and built about six regression models. The comparisons used paired t-tests, Wilcoxon signed-rank tests, ANOVA and correlation. The models were simple and multiple linear, binary logistic and ordinal logistic regression, with the standardized written and practical scores as outcomes where it made sense. I chose each test by the type of outcome and the assumptions it could support, and checked results in SPSS.</p><p>At the end I put together the summary tables, test and model outputs, charts and a full report, and walked the research group through it, including the results that didn&#x27;t come out the way they had hoped.</p></section><section id="what-i-d-do-differently"><h2>What I&#x27;d do differently</h2><ul><li>Get involved before data collection, so the survey scales and scoring could be planned with the analysis in mind.</li><li>Try a mixed-effects model, which handles repeated measures and the five batches in one model.</li></ul></section><section id="results"><h2>Results</h2><div class="tiles"><div class="tile g rim"><b>92 of 100</b><span>students matched</span></div><div class="tile g rim"><b>3</b><span>data sources</span></div><div class="tile g rim"><b>5</b><span>research questions</span></div><div class="tile g rim"><b>~25</b><span>statistical comparisons</span></div><div class="tile g rim"><b>~6</b><span>regression models</span></div><div class="tile g rim"><b>2 of 5</b><span>outcomes clearly improved</span></div></div></section></article></div>
+<div class="next"><div><span class="label">Next case study</span><br><a class="title" href="../work/consumer-survey.html">Consumer survey and A/B tests →</a></div>
+<div class="actions"><a class="btn btn2 rim" href="../assets/docs/Mohammed-Shaarif-Resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a><a class="btn btn1" href="mailto:mo.shaarif01@gmail.com">Email me</a></div></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<span>Mohammed Shaarif · Hyderabad</span>
+<nav aria-label="Elsewhere"><a href="https://github.com/Shaarif-Mohammed" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mohammed-shaarif" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.credly.com/users/shaarif-mohammed" target="_blank" rel="noopener">Credly</a></nav>
+</div></footer>
+</div>
+<div class="lb" role="dialog" aria-label="Enlarged screenshot"><img alt=""></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consumer survey and A/B tests · Mohammed Shaarif</title>
+<meta name="claude:search" content="Personal portfolio website of a data analyst, with a dark emerald and chrome look. Visitors read case studies about analytics work and projects, browse dashboard screenshots, and download a resume. Also called a portfolio site or personal website.">
+<meta name="description" content="From research questions to a 28-question survey, 933 clean responses, 8 A/B tests and 5 regression models.">
+<meta property="og:title" content="Consumer survey and A/B tests · Mohammed Shaarif">
+<meta property="og:description" content="From research questions to a 28-question survey, 933 clean responses, 8 A/B tests and 5 regression models.">
+<meta property="og:image" content="https://shaarif-mohammed.github.io/assets/img/og.jpg">
+<meta property="og:url" content="https://shaarif-mohammed.github.io/work/consumer-survey.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="artifact-thumbnail" href="../assets/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div class="page">
+<header class="top"><div class="wrap nav">
+<a class="me" href="../index.html"><img src="../assets/img/photo-round.jpg" alt="" width="38" height="38"><span class="metal">Mohammed Shaarif</span></a>
+<nav class="tabs" aria-label="Main"><a href="../index.html">Home</a><a href="../work.html" class="on chip" aria-current="page">Work</a><a href="../projects.html">Projects</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a class="btn btn2 rim" href="../assets/docs/Mohammed-Shaarif-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+<div class="cs-head"><a class="back" href="../work.html">← Work</a>
+<span class="label">Work · University research · 2024</span>
+<h1 class="metal">Consumer survey and A/B tests</h1>
+<p class="goal">Turn a faculty researcher&#x27;s questions about consumer behavior into a survey that could be measured, then test the ideas behind it with real data.</p></div>
+<div class="facts-row"><div><b>Role</b><span>Statistical Consultant at DePaul&#x27;s Statistical Consulting Center, working with a faculty researcher from the Business School</span></div><div><b>Context</b><span>A consumer survey, from questionnaire design to final results</span></div><div><b>Tools</b><span>R, RStudio, Python, SPSS, Excel</span></div><div><b>Links</b><span>None. Research data, so none of it is shared.</span></div></div>
+<div class="hero-media rim g" data-hero><video src="../assets/media/hero-consumer.mp4" poster="../assets/media/hero-consumer.jpg" muted playsinline autoplay preload="auto" aria-label="Animation: scattered data settling into a clear chart"></video><button class="btn btn2 replay rim" type="button">Replay</button></div>
+<div class="cs-body"><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#the-problem">The problem</a><a href="#the-data">The data</a><a href="#challenges-decisions-and-trade-offs">Challenges, decisions and trade-offs</a><a href="#what-i-did">What I did</a><a href="#what-i-d-do-differently">What I&#x27;d do differently</a><a href="#results">Results</a></nav>
+<article><section id="the-problem"><h2>The problem</h2><p>A faculty researcher at DePaul&#x27;s Business School had questions about how consumers think and decide, covering satisfaction, preference, perception and whether people intend to buy. None of these can be measured directly. Before anyone could analyze anything, the ideas had to become survey questions that produce numbers. After that, the answers had to be tested properly. I came in at the design stage and stayed through the final results.</p></section><section id="the-data"><h2>The data</h2><p>The researcher&#x27;s team ran the survey and sent back 1,000 raw responses. Cleaning them meant:</p><ul><li>removing duplicate submissions</li><li>dropping incomplete or inconsistent answers</li><li>making category labels consistent</li><li>encoding the categorical answers so they could be tested and modeled</li></ul><p>933 responses survived cleaning, which is 93.3% of the original set.</p></section><section id="challenges-decisions-and-trade-offs"><h2>Challenges, decisions and trade-offs</h2><p>The first challenge came before any data existed. &quot;Satisfaction&quot; or &quot;intention to buy&quot; means something to a researcher, but a survey can only record answers. I worked with the researcher to break each idea into variables that could be measured, and then to choose question formats that would produce usable data: rating scales where we needed to compare averages, and categories where we needed to compare groups. The final questionnaire had 28 questions covering 22 variables. It was planned around the tests we expected to run, so the analysis didn&#x27;t have to work around the survey later.</p><p>The second challenge was choosing the right test for each comparison. Together we wrote 10 hypotheses, and 8 of them compared two groups, A/B style. Some outcomes were averages and some were counts in categories, so one test couldn&#x27;t fit all of them. I matched each comparison to its outcome type, set the significance level at 0.05 before running anything, and reported confidence intervals as well as p-values. Altogether that came to 18 statistical tests.</p><p>The third was going beyond &quot;is there a difference&quot;. Comparing two groups tells you that something differs, but not what drives it. So I built five regression models with several predictors at once. They showed that customer satisfaction was the strongest predictor of purchase intention.</p></section><section id="what-i-did"><h2>What I did</h2><p>On this project I worked with the researcher from start to finish. In the design phase, I helped turn each research question into measurable variables, set the question formats and response scales, and decided which variables would be outcomes and which would be predictors. That way the data would arrive ready for the analysis we had planned.</p><p>Once the responses came in, I did the data preparation in Python and Excel: inspecting distributions, finding duplicates and inconsistent entries, standardizing categories and encoding the categorical variables. The analysis itself ran in R and SPSS. I ran descriptive statistics and correlations first, then the hypothesis tests and A/B comparisons, and finally the five regression models, checking their significance, explanatory power and diagnostics. At the end, I took the researcher through what each result meant, including the hypotheses the data didn&#x27;t support.</p></section><section id="what-i-d-do-differently"><h2>What I&#x27;d do differently</h2><ul><li>Adjust for multiple comparisons across the 18 tests, or report that I hadn&#x27;t.</li><li>Check the regression models on part of the data held back, not only on the data used to fit them.</li></ul></section><section id="results"><h2>Results</h2><div class="tiles"><div class="tile g rim"><b>28 → 22</b><span>questions to variables</span></div><div class="tile g rim"><b>933</b><span>usable responses of 1,000 (93.3%)</span></div><div class="tile g rim"><b>10</b><span>hypotheses</span></div><div class="tile g rim"><b>8</b><span>A/B tests</span></div><div class="tile g rim"><b>18</b><span>statistical tests</span></div><div class="tile g rim"><b>5</b><span>regression models</span></div></div></section></article></div>
+<div class="next"><div><span class="label">Next case study</span><br><a class="title" href="../projects/querylens.html">QueryLens: AI Analytics Copilot →</a></div>
+<div class="actions"><a class="btn btn2 rim" href="../assets/docs/Mohammed-Shaarif-Resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a><a class="btn btn1" href="mailto:mo.shaarif01@gmail.com">Email me</a></div></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<span>Mohammed Shaarif · Hyderabad</span>
+<nav aria-label="Elsewhere"><a href="https://github.com/Shaarif-Mohammed" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mohammed-shaarif" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.credly.com/users/shaarif-mohammed" target="_blank" rel="noopener">Credly</a></nav>
+</div></footer>
+</div>
+<div class="lb" role="dialog" aria-label="Enlarged screenshot"><img alt=""></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

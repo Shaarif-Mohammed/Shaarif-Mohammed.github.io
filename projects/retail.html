@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Profit Leakage Analysis · Mohammed Shaarif</title>
+<meta name="claude:search" content="Personal portfolio website of a data analyst, with a dark emerald and chrome look. Visitors read case studies about analytics work and projects, browse dashboard screenshots, and download a resume. Also called a portfolio site or personal website.">
+<meta name="description" content="Tracing $157K in losses hidden inside a profitable retailer, and a 6-page Power BI report that shows where they come from.">
+<meta property="og:title" content="Retail Profit Leakage Analysis · Mohammed Shaarif">
+<meta property="og:description" content="Tracing $157K in losses hidden inside a profitable retailer, and a 6-page Power BI report that shows where they come from.">
+<meta property="og:image" content="https://shaarif-mohammed.github.io/assets/img/og.jpg">
+<meta property="og:url" content="https://shaarif-mohammed.github.io/projects/retail.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="artifact-thumbnail" href="../assets/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div class="page">
+<header class="top"><div class="wrap nav">
+<a class="me" href="../index.html"><img src="../assets/img/photo-round.jpg" alt="" width="38" height="38"><span class="metal">Mohammed Shaarif</span></a>
+<nav class="tabs" aria-label="Main"><a href="../index.html">Home</a><a href="../work.html">Work</a><a href="../projects.html" class="on chip" aria-current="page">Projects</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a class="btn btn2 rim" href="../assets/docs/Mohammed-Shaarif-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+<div class="cs-head"><a class="back" href="../projects.html">← Projects</a>
+<span class="label">Personal project</span>
+<h1 class="metal">Retail Profit Leakage Analysis</h1>
+<p class="goal">Find where a retailer loses money on sales that look healthy, and show it in a Power BI report a manager could act on.</p></div>
+<div class="facts-row"><div><b>Context</b><span>Sample Superstore, a public US retail dataset with 10K+ order lines and about $2.33M in sales</span></div><div><b>Tools</b><span>PostgreSQL, SQL, Python, Jupyter Notebook, Power BI, DAX</span></div><div><b>Links</b><span><a href="https://github.com/Shaarif-Mohammed/Retail-Profit-Leakage-Analysis" target="_blank" rel="noopener">GitHub</a> (Power BI reports can't be published publicly on the free tier, so screenshots are in the repo)</span></div></div>
+<div class="gal g rim" tabindex="0" aria-label="Dashboard screenshots, use the arrow keys to move"><div class="view"><div class="track"><figure data-cap="Executive overview: sales, profit and margin"><button class="shot" type="button" aria-label="Enlarge: Executive overview: sales, profit and margin"><img src="../assets/shots/retail/1-executive-overview.webp" alt="Executive overview: sales, profit and margin" loading="eager"></button></figure><figure data-cap="Profit leakage: where the $157K in losses comes from"><button class="shot" type="button" aria-label="Enlarge: Profit leakage: where the $157K in losses comes from"><img src="../assets/shots/retail/2-profit-leakage.webp" alt="Profit leakage: where the $157K in losses comes from" loading="lazy"></button></figure><figure data-cap="Discount effectiveness: margin by discount band"><button class="shot" type="button" aria-label="Enlarge: Discount effectiveness: margin by discount band"><img src="../assets/shots/retail/3-discount-effectiveness.webp" alt="Discount effectiveness: margin by discount band" loading="lazy"></button></figure><figure data-cap="Regional performance: losses by state"><button class="shot" type="button" aria-label="Enlarge: Regional performance: losses by state"><img src="../assets/shots/retail/4-regional-performance.webp" alt="Regional performance: losses by state" loading="lazy"></button></figure><figure data-cap="Time intelligence: year-to-date and prior-year comparisons"><button class="shot" type="button" aria-label="Enlarge: Time intelligence: year-to-date and prior-year comparisons"><img src="../assets/shots/retail/5-time-intelligence.webp" alt="Time intelligence: year-to-date and prior-year comparisons" loading="lazy"></button></figure><figure data-cap="Product drill-through: one product, its sales and its losses"><button class="shot" type="button" aria-label="Enlarge: Product drill-through: one product, its sales and its losses"><img src="../assets/shots/retail/6-product-drill-through.webp" alt="Product drill-through: one product, its sales and its losses" loading="lazy"></button></figure><figure data-cap="The star schema behind the report"><button class="shot" type="button" aria-label="Enlarge: The star schema behind the report"><img src="../assets/shots/retail/7-semantic-model.webp" alt="The star schema behind the report" loading="lazy"></button></figure></div>
+<button class="arrow g-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button class="arrow g-next" type="button" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="dots"></div></div><p class="cap" aria-live="polite"></p></div>
+<div class="cs-body"><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#the-problem">The problem</a><a href="#the-data">The data</a><a href="#challenges-decisions-and-trade-offs">Challenges, decisions and trade-offs</a><a href="#what-i-found">What I found</a><a href="#what-i-d-do-differently">What I&#x27;d do differently</a><a href="#results">Results</a></nav>
+<article><section id="the-problem"><h2>The problem</h2><p>On paper, this retailer was doing fine: about $2.33M in sales and about $292K in profit. But one profit figure for the whole company can hide a lot. Some orders make money and others lose it, and the total nets them against each other. I wanted to know how much money was being lost, where, and why.</p></section><section id="the-data"><h2>The data</h2><p>The data was one flat table of 10K+ order lines covering customers, products, regions, discounts, sales and profit. I loaded it into PostgreSQL as a star schema: one sales fact table and dimensions for customer, product, geography, order and date. I explored it in Python and Jupyter first, then wrote 7 SQL scripts for the build and the analysis.</p></section><section id="challenges-decisions-and-trade-offs"><h2>Challenges, decisions and trade-offs</h2><p>The first decision was what to measure. Net profit was positive, so it would never show the problem. I added up only the order lines that lost money and called that gross losses. That figure came to $157K, more than half the size of the profit.</p><p>The second was how to look at discounts. Average discount across the business looked reasonable, which told me nothing. So I grouped every order line into discount bands and compared each band&#x27;s share of sales with its share of losses. That comparison is what turned up the main finding.</p><p>The third was the report itself. A single dashboard would have mixed the headline with the detail, so I built a 6-page Power BI report:</p><ul><li>an executive overview</li><li>profit leakage</li><li>discount effectiveness</li><li>regions</li><li>time trends</li><li>a product drill-through</li></ul><p>I used DAX for year-to-date, prior year and year-on-year measures, plus synced slicers and custom tooltips. A manager can start at the overview and click down to the product causing the loss.</p></section><section id="what-i-found"><h2>What I found</h2><p>Discounts above 30% caused about 82% of all losses, on only 11% of sales. Four sub-categories (binders, tables, machines and bookcases) made up about 72% of losses. Five states made up about 71%. Losses also grew over the period, from about $32K to $54K a year. The pattern is narrow. A small set of deep discounts on a few product lines is doing most of the damage, which makes it something a business could fix.</p></section><section id="what-i-d-do-differently"><h2>What I&#x27;d do differently</h2><ul><li>Test whether the deep discounts brought in extra sales, before calling them a pure loss.</li><li>Look at customers who only buy at deep discounts, not just products and states.</li><li>Model what profit would look like with discounts capped at 30%.</li></ul></section><section id="results"><h2>Results</h2><div class="tiles"><div class="tile g rim"><b>$157K</b><span>in gross losses</span></div><div class="tile g rim"><b>82%</b><span>of losses from discounts above 30%</span></div><div class="tile g rim"><b>11%</b><span>of sales behind them</span></div><div class="tile g rim"><b>72%</b><span>of losses from 4 sub-categories</span></div><div class="tile g rim"><b>6</b><span>pages in the Power BI report</span></div></div></section></article></div>
+<div class="next"><div><span class="label">Next case study</span><br><a class="title" href="../work/crescent.html">Procurement analytics for a US retailer →</a></div>
+<div class="actions"><a class="btn btn2 rim" href="../assets/docs/Mohammed-Shaarif-Resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a><a class="btn btn1" href="mailto:mo.shaarif01@gmail.com">Email me</a></div></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<span>Mohammed Shaarif · Hyderabad</span>
+<nav aria-label="Elsewhere"><a href="https://github.com/Shaarif-Mohammed" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mohammed-shaarif" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.credly.com/users/shaarif-mohammed" target="_blank" rel="noopener">Credly</a></nav>
+</div></footer>
+</div>
+<div class="lb" role="dialog" aria-label="Enlarged screenshot"><img alt=""></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

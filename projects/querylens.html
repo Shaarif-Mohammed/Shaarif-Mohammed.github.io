@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueryLens: AI Analytics Copilot · Mohammed Shaarif</title>
+<meta name="claude:search" content="Personal portfolio website of a data analyst, with a dark emerald and chrome look. Visitors read case studies about analytics work and projects, browse dashboard screenshots, and download a resume. Also called a portfolio site or personal website.">
+<meta name="description" content="A plain-English analytics copilot that writes SQL, checks it, runs it read-only and checks every figure it states.">
+<meta property="og:title" content="QueryLens: AI Analytics Copilot · Mohammed Shaarif">
+<meta property="og:description" content="A plain-English analytics copilot that writes SQL, checks it, runs it read-only and checks every figure it states.">
+<meta property="og:image" content="https://shaarif-mohammed.github.io/assets/img/og.jpg">
+<meta property="og:url" content="https://shaarif-mohammed.github.io/projects/querylens.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="artifact-thumbnail" href="../assets/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div class="page">
+<header class="top"><div class="wrap nav">
+<a class="me" href="../index.html"><img src="../assets/img/photo-round.jpg" alt="" width="38" height="38"><span class="metal">Mohammed Shaarif</span></a>
+<nav class="tabs" aria-label="Main"><a href="../index.html">Home</a><a href="../work.html">Work</a><a href="../projects.html" class="on chip" aria-current="page">Projects</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a class="btn btn2 rim" href="../assets/docs/Mohammed-Shaarif-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+<div class="cs-head"><a class="back" href="../projects.html">← Projects</a>
+<span class="label">Personal project</span>
+<h1 class="metal">QueryLens: AI Analytics Copilot</h1>
+<p class="goal">Let someone who doesn&#x27;t write SQL ask a business question and get an answer they can trust, with every number traced back to a real query.</p></div>
+<div class="facts-row"><div><b>Context</b><span>Runs on the Olist e-commerce warehouse from my Marketplace project (about 100K orders)</span></div><div><b>Tools</b><span>Python, PostgreSQL (Neon), Gemini on Vertex AI, Streamlit, pandas, Plotly, pytest</span></div><div><b>Links</b><span><a href="https://querylens-ai-copilot.streamlit.app" target="_blank" rel="noopener">Live demo</a> · <a href="https://github.com/Shaarif-Mohammed/QueryLens" target="_blank" rel="noopener">GitHub</a></span></div></div>
+<div class="hero-media rim g qv"><video src="../assets/media/querylens-demo.mp4" poster="../assets/media/querylens-demo.jpg" muted playsinline autoplay loop preload="auto" controls aria-label="QueryLens demo: questions answered with SQL, a chart and an explanation"></video></div>
+<div class="cs-body"><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#the-problem">The problem</a><a href="#the-data">The data</a><a href="#challenges-decisions-and-trade-offs">Challenges, decisions and trade-offs</a><a href="#what-i-found">What I found</a><a href="#what-i-d-do-differently">What I&#x27;d do differently</a><a href="#results">Results</a></nav>
+<article><section id="the-problem"><h2>The problem</h2><p>Dashboards answer the questions they were built for. Anything else goes to an analyst, and the business user waits. Language models can write SQL from a plain-English question, so the obvious fix is to let a model do it. The catch is that a model will also produce a confident, well-written number that isn&#x27;t in the data. I wanted to see how far I could open the warehouse to plain-English questions without giving up trust in the numbers.</p></section><section id="the-data"><h2>The data</h2><p>QueryLens sits on the warehouse I built in the Marketplace project: about 100K orders from a Brazilian marketplace, September 2016 to August 2018, with 13 validated SQL views on top. I gave the model a written description of that warehouse:</p><ul><li>every table and view</li><li>33 business metric definitions</li><li>the questions the data can&#x27;t answer, such as profit and returns, which aren&#x27;t recorded</li></ul><p>The model is told to use the validated views before touching raw tables.</p></section><section id="challenges-decisions-and-trade-offs"><h2>Challenges, decisions and trade-offs</h2><p>The main decision was to treat the model as an untrusted part of the system. Whatever SQL it writes goes through an allow-list validator. It then runs on a read-only connection with a time limit set inside the database transaction. The validator alone wasn&#x27;t enough. During testing, a query that generated two billion rows passed it, because the query was safe, just enormous. The time limit is what stops that kind of query.</p><p>The second challenge was the explanation. Even when the SQL was right, the model would round, guess or decorate, writing &quot;over BRL 5.7 million&quot; where the real figure was different. So the facts about each result (highest, lowest, shares, small samples) are computed in code, and every number in the explanation is checked against the result before it&#x27;s shown. If a figure fails, the model gets one chance to rewrite it.</p><p>I also split the model&#x27;s effort. The SQL step keeps full reasoning, because that&#x27;s where judgment matters. The explanation step gets a small reasoning budget, which cut it from 5–10 seconds to 2–3 with no drop in quality, and the number check catches the slightly looser rounding.</p><p>I also accepted some limits on purpose. QueryLens remembers only one question back, because longer conversations make it hard to see what an answer was based on. It declines questions the data can&#x27;t support and suggests the nearest one it can answer. Common questions load from prepared answers, which keeps them instant and free.</p></section><section id="what-i-found"><h2>What I found</h2><p>Most of what made QueryLens trustworthy came from running real questions end to end and checking every answer by hand. Over about 15 rounds, that turned up 57 problems, and each one became a rule, a code check or a test. Three of them changed how I think about this kind of tool:</p><ul><li>A seller with 3 delivered orders ranked first on a &quot;33% on-time rate&quot;. Minimum volumes are now measured on each figure&#x27;s own base.</li><li>A question about revenue was answered in order counts. Every number was real, so the number check passed. The answer was still wrong. Now the measure the question asks for is matched to the result&#x27;s columns.</li><li>When the model broke the same written rule twice, I stopped writing rules for it and enforced the rule in code.</li></ul><p>The final evaluation was 31 questions graded against figures I had checked directly in the warehouse. That included trick questions, data that doesn&#x27;t exist and attempts to make it run unsafe SQL. There were no wrong answers on the first run, and all 31 were correct after fixes. The biggest first-run problem wasn&#x27;t accuracy but reliability: 3 questions failed when the model was briefly busy, until I changed how QueryLens retries.</p><figure class="fig g rim" style="padding:14px"><img src="../assets/shots/querylens/answer.webp" alt="QueryLens answering which product categories bring in the most revenue, with a plain-English explanation beside a bar chart" loading="lazy" style="border-radius:10px;position:relative;z-index:1"><figcaption>A real answer: the explanation, the chart and every figure come from one checked query.</figcaption></figure></section><section id="what-i-d-do-differently"><h2>What I&#x27;d do differently</h2><ul><li>Write the evaluation questions first, before building, so every change is measured against them from day one.</li><li>Log every live question and answer, so new failure patterns show up without manual testing rounds.</li><li>Run the warehouse on fresh data instead of a fixed snapshot, so &quot;last month&quot; means last month.</li></ul></section><section id="results"><h2>Results</h2><div class="tiles"><div class="tile g rim"><b>31/31</b><span>on the evaluation</span></div><div class="tile g rim"><b>~USD 0.01</b><span>per question</span></div><div class="tile g rim"><b>10–20 s</b><span>for a full answer</span></div><div class="tile g rim"><b>Under 1 s</b><span>to run the query</span></div><div class="tile g rim"><b>2–3 s</b><span>to write and check the explanation</span></div></div></section></article></div>
+<div class="next"><div><span class="label">Next case study</span><br><a class="title" href="../projects/marketplace.html">Marketplace Analytics Platform →</a></div>
+<div class="actions"><a class="btn btn2 rim" href="../assets/docs/Mohammed-Shaarif-Resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a><a class="btn btn1" href="mailto:mo.shaarif01@gmail.com">Email me</a></div></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<span>Mohammed Shaarif · Hyderabad</span>
+<nav aria-label="Elsewhere"><a href="https://github.com/Shaarif-Mohammed" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mohammed-shaarif" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.credly.com/users/shaarif-mohammed" target="_blank" rel="noopener">Credly</a></nav>
+</div></footer>
+</div>
+<div class="lb" role="dialog" aria-label="Enlarged screenshot"><img alt=""></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
