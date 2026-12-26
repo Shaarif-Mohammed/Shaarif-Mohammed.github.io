@@ -240,7 +240,8 @@ article li::marker{color:var(--jade)}
 .cred div{position:relative;z-index:1;display:flex;flex-direction:column;gap:2px}
 .cred b{font:500 15px/1.35 var(--sans);color:var(--ink)}
 .cred span{font-size:13px;color:var(--muted)}
-.cred a{font-size:13px}
+.cred a.verify{align-self:flex-start;margin-top:6px;font-size:12.5px;font-weight:500;color:var(--soft);padding:5px 13px;border-radius:999px;border:1px solid rgba(143,227,203,.45);background:rgba(43,181,142,.08)}
+.cred a.verify:hover{color:var(--ink);border-color:var(--soft);background:rgba(43,181,142,.18)}
 .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:8px}
 @media(max-width:700px){.edu{grid-template-columns:minmax(0,1fr)}}
 .ed{border-radius:16px;padding:22px}
